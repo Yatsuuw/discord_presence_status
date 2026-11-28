@@ -48,8 +48,10 @@ recognise your activities. Discord itself does not see it.
 ## 3. Create your activity
 
 1. Open Discord Presence Status and click **+ New activity**.
-2. Fill in the form. Every field has a **(?)** icon next to its name: hover
-   it (or the field itself) to see what to enter, with an example.
+2. Fill in the form. It is split into three cards (Identity, Text lines,
+   Image), and every field explains under it what to enter, with an example.
+   The **Preview** card on the right shows, as you type, roughly how Discord
+   will display the activity.
 
    | Field | Required | Shown on Discord as |
    |-------|----------|---------------------|
@@ -121,6 +123,18 @@ the choice is remembered for the next launches (in `settings.toml`, see
 
 The activity type labels (*Playing*, *Joue à*...) only help you choose: Discord
 displays the verb in the language of each person viewing your profile.
+
+## Back up or move your activities
+
+- **Export** (side panel) saves every activity and its local image in a
+  single `.zip` file: keep it as a backup, or copy it to another computer.
+- **Import** adds the activities of such a file. If some of them have the
+  same name as one of yours, the application asks whether to **replace**
+  yours or **keep** them; the other activities are added in any case.
+
+Only files created by **Export** are accepted, and they are checked before
+anything is written: a damaged or unknown file is refused without changing
+your activities.
 
 ## Where are my activities stored?
 

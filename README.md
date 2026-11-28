@@ -24,8 +24,13 @@ Discord profile — with a name, a description, an image and Discord's elapsed t
 - **Runs in the system tray** — while an activity is displayed, closing the
   window hides it to the notification area; start, stop or quit from the tray
   icon menu.
+- **Export and import** — save all your activities and their images in a
+  single `.zip` file, and bring them back on any computer.
+- **Clear and accessible** — a modern interface with light and dark modes,
+  help under every field, a live preview of the Discord card, large controls
+  and readable contrast.
 - **English and French** — switch the language at any time; your choice is
-  remembered. Every field has a help icon explaining what to enter.
+  remembered.
 - **Light** — a single ~5 MB native executable, no runtime to install; about
   2 MB of memory while it runs behind the tray icon.
 - **Installed like a real application** — for your account only (no

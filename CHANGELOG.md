@@ -6,6 +6,30 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Export and import** of the activity list: "Export..." saves every
+  activity and its image in one `.zip` file; "Import..." adds them back and
+  asks before replacing activities with the same name. Imported files are
+  checked (format version, sizes, paths, validity) before anything is written.
+- A live **preview** of the Discord card, updated while typing.
+- A getting-started guide in three steps on the home screen.
+
+### Changed
+
+- Redesigned, more spacious interface: cards grouping the fields, help text
+  always visible under each field, activity cards with picture and status,
+  pinned action bar, larger controls (at least 32 px) and text (15 pt).
+- Light and dark modes following the Windows setting, with contrasts of at
+  least 4.5:1 for text; Segoe UI is used when available.
+- Internal refactoring removing duplicated code (shared storage, button,
+  field and dialog building blocks, workflow steps and test helpers).
+
+### Fixed
+
+- The local image of an activity was not displayed on Windows (wrong
+  `file://` address); it now shows in the list, the editor and the preview.
+
 ## [0.4.1] - 2026-11-23
 
 ### Fixed

@@ -17,11 +17,14 @@ src/
 ├── paths/         Where the application and its data live.
 ├── settings/      User preferences kept between launches (settings.toml).
 ├── storage/       Reading/writing activities in user_activity/.
+├── transfer/      Export and import of the activity list (ZIP archives).
 ├── presence/      Background worker talking to Discord over IPC.
 └── ui/            The egui interface.
     ├── state/     Data kept between frames (PresenceApp, ActivityDraft…).
+    ├── theme/     Colors, fonts, sizes and spacing (light and dark modes).
     ├── views/     Drawing; returns UiActions, never has side effects.
     ├── actions/   Applies UiActions: the only UI code touching disk or Discord.
+    ├── keyboard/  Alt code support (Alt+144 = É).
     └── tray/      System tray icon and menu (keeps the presence running hidden).
 build.rs           Embeds the icon and version information into the .exe.
 installer/         Inno Setup script (per-user and machine-wide installation).
@@ -106,9 +109,35 @@ Each frame (`ui/presence_app_impl.rs`):
 interface can be driven in tests on a temporary folder
 (`tests/user_interface.rs`).
 
-Form labels are drawn with `draw_field_label`, which adds a "(?)" icon
-(`draw_help_marker`) showing the field's help text; screen readers announce
-that text too.
+### Theme
+
+`ui::theme::apply_theme` configures each window once: Segoe UI (read from
+the Windows installation, never shipped) with egui's fonts as a fallback,
+readable sizes (15 pt body, 13 pt minimum), generous spacing, controls at
+least 32 px high, and rounded shapes. Light and dark modes follow the
+Windows setting and share one function, `build_visuals`, applied to two
+`SurfacePalette`s. Semantic colors (`SUCCESS_COLOR`, `DANGER_COLOR`…) are
+only used for fills, dots and borders; text uses palette colors chosen for a
+contrast of at least 4.5:1.
+
+### Building blocks
+
+Every screen is assembled from the same small views, so a change of look is
+made in one place:
+
+| View | Purpose |
+|------|---------|
+| `styled_button` + `ButtonKind` | Primary, secondary and danger buttons. |
+| `action_button` | A button with a tooltip that returns a `UiAction`. |
+| `card_frame` / `panel_frame` | Surfaces of cards, dialogs and panels. |
+| `draw_section` | A titled card grouping fields. |
+| `draw_field`, `draw_text_field`, `TextFieldSpec` | A labelled control with its help text always visible underneath. |
+| `draw_badge` | A tinted badge with a colored dot (status, notices, "Live"). |
+| `draw_modal` | Every dialog: title, content, closing with Escape. |
+| `draw_activity_avatar` | The activity picture, or its initial. |
+
+Help texts are shown under each field (and on hover), and every control is
+linked to its label for screen readers.
 
 ## Languages
 
@@ -229,6 +258,24 @@ fixes both without patching winit:
   egui's input and inserts the composed characters, unless egui already got
   them (should a future winit version fix the problem).
 - `tests/alt_codes.rs` covers the recognition and the correction.
+
+## Export and import
+
+The `transfer` module writes and reads ZIP archives holding a
+`manifest.toml` (format version) and one `activities/<folder>/` per activity
+(`activity.toml` and its image). `build_activity_archive` creates the
+archive in memory and `export_activities` writes it with
+`write_file_atomically`.
+
+Imported archives are untrusted: `parse_activity_archive` ignores paths that
+escape their folder (`enclosed_name` and `classify_archive_entry`), limits
+the archive size, the number of entries and the size of every file
+(`read_archive_entry` stops one byte past the limit), refuses newer format
+versions, and validates every activity before anything is written.
+`find_import_conflicts` lists the names already used; the interface then
+asks whether to replace them (`ConflictPolicy`), and `import_activities`
+saves the activities with the shared `save_activity` (images go through
+`NewImage::Bytes`).
 
 ## Adding a field to activities
 
