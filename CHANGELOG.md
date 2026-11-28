@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-28
+
 ### Added
 
 - Right-click menu on the activities of the list: start, stop or delete the
@@ -114,7 +116,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Windows installer supporting per-user and machine-wide installation, and a portable archive.
 - Continuous integration and automated, attested GitHub releases.
 
-[Unreleased]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/Yatsuuw/discord_presence_status/compare/v0.3.0...v0.4.0
