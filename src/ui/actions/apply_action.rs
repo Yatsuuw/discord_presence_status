@@ -4,9 +4,10 @@ use eframe::egui;
 
 use crate::ui::UiAction;
 use crate::ui::actions::{
-    change_language, create_new_activity, delete_selected_activity, hide_to_tray,
-    open_activities_folder, pick_image, quit_application, reload_activities, save_draft,
-    select_activity, show_window, start_activity, start_selected_activity, stop_presence,
+    apply_import, change_language, close_dialog, create_new_activity, delete_selected_activity,
+    export_activities_to_file, hide_to_tray, import_activities_from_file, open_activities_folder,
+    pick_image, quit_application, reload_activities, save_draft, select_activity, show_window,
+    start_activity, start_selected_activity, stop_presence,
 };
 use crate::ui::state::{Dialog, PresenceApp};
 
@@ -24,11 +25,14 @@ pub fn apply_action(app: &mut PresenceApp, action: UiAction, context: &egui::Con
         UiAction::PickImage => pick_image(app),
         UiAction::RequestDelete => app.dialog = Some(Dialog::DeleteConfirmation),
         UiAction::ConfirmDelete => delete_selected_activity(app),
-        UiAction::CancelDelete | UiAction::CloseAbout => app.dialog = None,
         UiAction::OpenActivitiesFolder => open_activities_folder(app),
         UiAction::Reload => reload_activities(app),
         UiAction::DismissNotice => app.notice = None,
         UiAction::ShowAbout => app.dialog = Some(Dialog::About),
+        UiAction::CloseDialog => close_dialog(app),
+        UiAction::ExportActivities => export_activities_to_file(app),
+        UiAction::ImportActivities => import_activities_from_file(app),
+        UiAction::ConfirmImport(policy) => apply_import(app, policy),
         UiAction::ShowWindow => show_window(app, context),
         UiAction::HideToTray => hide_to_tray(app, context),
         UiAction::Quit => quit_application(app, context),

@@ -1,29 +1,19 @@
 //! Display of a saved activity on Discord.
 
-use crate::i18n::{fill_placeholders, translations_for};
+use crate::i18n::Translations;
 use crate::presence::{PresenceCommand, PresenceRequest};
 use crate::storage::StoredActivity;
-use crate::ui::actions::{show_error, show_success};
+use crate::ui::actions::{send_presence_command, show_activity_notice};
 use crate::ui::state::{ActivePresence, PresenceApp};
 
-/// Asks Discord to display `stored`, as saved on disk.
-///
-/// Discord's elapsed timer starts now. Any previously displayed activity is
-/// replaced.
+/// Asks Discord to display `stored`, with its timer started at
+/// `started_at_millis` (now for a new start, earlier when resuming).
 pub fn display_activity(app: &mut PresenceApp, stored: StoredActivity, started_at_millis: i64) {
-    let texts = translations_for(app.language);
     let request = PresenceRequest {
         activity: stored.activity.clone(),
         started_at_millis,
     };
-
-    if app
-        .presence
-        .commands
-        .send(PresenceCommand::Show(request))
-        .is_err()
-    {
-        show_error(app, texts.notice_worker_stopped);
+    if !send_presence_command(app, PresenceCommand::Show(request)) {
         return;
     }
 
@@ -31,8 +21,9 @@ pub fn display_activity(app: &mut PresenceApp, stored: StoredActivity, started_a
         folder: stored.folder,
         started_at_millis,
     });
-    show_success(
+    show_activity_notice(
         app,
-        fill_placeholders(texts.notice_sent, &[("name", &stored.activity.name)]),
+        |texts: &Translations| texts.notice_sent,
+        &stored.activity.name,
     );
 }

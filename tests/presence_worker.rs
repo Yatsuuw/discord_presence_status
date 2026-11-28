@@ -1,18 +1,15 @@
 //! Tests of the presence worker scheduling.
 
-use discord_presence_status::activity::Activity;
 use discord_presence_status::constants::{PRESENCE_REFRESH_INTERVAL, PRESENCE_RETRY_INTERVAL};
 use discord_presence_status::presence::{
     PresenceRequest, WorkerState, next_wake_delay, sync_presence,
 };
 
+mod common;
+use common::sample_activity;
 fn request() -> PresenceRequest {
     PresenceRequest {
-        activity: Activity {
-            name: "Testing".to_owned(),
-            application_id: "123456789012345678".to_owned(),
-            ..Activity::default()
-        },
+        activity: sample_activity("Testing"),
         started_at_millis: 0,
     }
 }

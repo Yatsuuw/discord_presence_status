@@ -1,33 +1,22 @@
-//! Drawing of one labelled text field of the editor form.
+//! Drawing of one single-line text field of the editor form.
 
-use eframe::egui::{self, TextEdit};
+use eframe::egui::{self, Margin, TextEdit};
 
-use crate::ui::views::draw_field_label;
+use crate::ui::views::{TextFieldSpec, draw_field};
 
-/// Draws a label with its help icon and a single-line text field, as one
-/// row of a two-column grid.
-///
-/// * `hint`: greyed text shown while the field is empty;
-/// * `help`: explanation shown when hovering the icon, the label or the field;
-/// * `max_characters`: the field refuses longer input.
-///
-/// The label is linked to the field so screen readers announce it.
-pub fn draw_text_field(
-    ui: &mut egui::Ui,
-    label: &str,
-    value: &mut String,
-    hint: &str,
-    help: &str,
-    max_characters: usize,
-) {
-    let label = draw_field_label(ui, label, help);
-    ui.add(
-        TextEdit::singleline(value)
-            .hint_text(hint)
-            .char_limit(max_characters)
-            .desired_width(f32::INFINITY),
-    )
-    .on_hover_text(help)
-    .labelled_by(label.id);
-    ui.end_row();
+/// Inner margin of text fields, for a comfortable click target.
+const FIELD_MARGIN: Margin = Margin::symmetric(10, 7);
+
+/// Draws the text field described by `spec`, with its label and help text
+/// (see [`draw_field`]).
+pub fn draw_text_field(ui: &mut egui::Ui, spec: &mut TextFieldSpec<'_>) {
+    draw_field(ui, spec.label, spec.help, |ui| {
+        ui.add(
+            TextEdit::singleline(spec.value)
+                .hint_text(spec.hint)
+                .char_limit(spec.max_characters)
+                .margin(FIELD_MARGIN)
+                .desired_width(f32::INFINITY),
+        )
+    });
 }

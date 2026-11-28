@@ -2,8 +2,7 @@
 
 use eframe::egui::IconData;
 
-/// The application icon, embedded at compile time.
-const ICON_PNG: &[u8] = include_bytes!("../../assets/icons/app.png");
+use crate::ui::window_icon_png;
 
 /// Decodes the embedded application icon.
 ///
@@ -11,5 +10,5 @@ const ICON_PNG: &[u8] = include_bytes!("../../assets/icons/app.png");
 /// the default icon: a missing icon is not worth refusing to start.
 #[must_use]
 pub fn load_window_icon() -> Option<IconData> {
-    eframe::icon_data::from_png_bytes(ICON_PNG).ok()
+    eframe::icon_data::from_png_bytes(window_icon_png()).ok()
 }

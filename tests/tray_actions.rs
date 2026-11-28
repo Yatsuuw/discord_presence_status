@@ -1,11 +1,8 @@
 //! Tests of the actions behind the tray icon, run without a native tray.
 
-use std::path::Path;
-use std::sync::mpsc;
-
-use discord_presence_status::activity::Activity;
-use discord_presence_status::presence::{PresenceCommand, PresenceHandle};
+use discord_presence_status::presence::PresenceCommand;
 use discord_presence_status::storage::save_activity;
+use discord_presence_status::ui::UiAction;
 use discord_presence_status::ui::actions::{
     apply_action, handle_tray_action, poll_tray_commands, reload_activities,
 };
@@ -13,25 +10,10 @@ use discord_presence_status::ui::state::{
     ActivePresence, NoticeKind, PresenceApp, TrayWakeUp, WindowExit, keeps_running_in_tray,
 };
 use discord_presence_status::ui::views::detect_hide_to_tray;
-use discord_presence_status::ui::{UiAction, build_presence_app};
 use eframe::egui::{self, ViewportCommand, ViewportEvent, ViewportId};
 
-/// Builds the application on `folder` with its presence worker replaced by a
-/// channel, so the tests never talk to Discord.
-fn app_with_fake_worker(
-    context: &egui::Context,
-    folder: &Path,
-) -> (PresenceApp, mpsc::Receiver<PresenceCommand>) {
-    let mut app = build_presence_app(Some(context), folder).expect("build the app");
-    let (commands, received) = mpsc::channel();
-    let (_statuses_sender, statuses) = mpsc::channel();
-    app.presence = PresenceHandle {
-        commands,
-        statuses,
-        thread: None,
-    };
-    (app, received)
-}
+mod common;
+use common::{app_with_fake_worker, sample_activity};
 
 /// Applies `action` inside a frame and returns the window commands it sent.
 fn apply_in_frame(
@@ -59,12 +41,13 @@ fn starts_a_saved_activity_without_opening_it() {
     let root = tempfile::tempdir().expect("temporary folder");
     let context = egui::Context::default();
     let (mut app, received) = app_with_fake_worker(&context, root.path());
-    let activity = Activity {
-        name: "Coding".to_owned(),
-        application_id: "123456789012345678".to_owned(),
-        ..Activity::default()
-    };
-    let stored = save_activity(&app.activities_directory, activity, None, None).expect("save");
+    let stored = save_activity(
+        &app.activities_directory,
+        sample_activity("Coding"),
+        None,
+        None,
+    )
+    .expect("save");
     reload_activities(&mut app);
 
     apply_action(
@@ -150,12 +133,13 @@ fn tray_choices_without_a_window_wake_up_or_act_directly() {
     let root = tempfile::tempdir().expect("temporary folder");
     let context = egui::Context::default();
     let (mut app, received) = app_with_fake_worker(&context, root.path());
-    let activity = Activity {
-        name: "Coding".to_owned(),
-        application_id: "123456789012345678".to_owned(),
-        ..Activity::default()
-    };
-    let stored = save_activity(&app.activities_directory, activity, None, None).expect("save");
+    let stored = save_activity(
+        &app.activities_directory,
+        sample_activity("Coding"),
+        None,
+        None,
+    )
+    .expect("save");
     reload_activities(&mut app);
 
     assert_eq!(

@@ -2,7 +2,6 @@
 
 use std::path::PathBuf;
 
-use discord_presence_status::activity::Activity;
 use discord_presence_status::constants::APP_DISPLAY_NAME;
 use discord_presence_status::i18n::{ENGLISH, Language};
 use discord_presence_status::storage::StoredActivity;
@@ -12,14 +11,12 @@ use discord_presence_status::ui::tray::{
     tray_tooltip,
 };
 
+mod common;
+use common::sample_activity;
 fn stored(name: &str) -> StoredActivity {
     StoredActivity {
         folder: PathBuf::from("user_activity").join(name),
-        activity: Activity {
-            name: name.to_owned(),
-            application_id: "123456789012345678".to_owned(),
-            ..Activity::default()
-        },
+        activity: sample_activity(name),
     }
 }
 

@@ -12,6 +12,7 @@ use crate::settings::{Settings, load_settings, settings_file_path};
 use crate::ui::actions::{reload_activities, report_error};
 use crate::ui::repaint_window;
 use crate::ui::state::{PresenceApp, RepaintTarget};
+use crate::ui::theme::apply_theme;
 
 /// Builds the application state for the data stored in `data_root`:
 /// loads the preferences (`settings.toml`), starts the presence worker and
@@ -33,6 +34,7 @@ pub fn build_presence_app(
 ) -> Result<PresenceApp, AppError> {
     if let Some(context) = context {
         egui_extras::install_image_loaders(context);
+        apply_theme(context);
     }
     let repaint_target: RepaintTarget = Arc::new(Mutex::new(context.cloned()));
 
@@ -57,6 +59,7 @@ pub fn build_presence_app(
         status: PresenceStatus::Idle,
         active: None,
         dialog: None,
+        pending_import: None,
         tray: None,
         window_exit: None,
         repaint_target,

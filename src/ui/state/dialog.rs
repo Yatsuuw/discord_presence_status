@@ -7,4 +7,6 @@ pub enum Dialog {
     DeleteConfirmation,
     /// Version, copyright and license.
     About,
+    /// Choice about imported activities whose name is already used.
+    ImportConflicts,
 }

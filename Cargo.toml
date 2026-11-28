@@ -26,6 +26,7 @@ serde_json = "1"
 thiserror = "2"
 toml = "1"
 tray-icon = { version = "0.26", default-features = false }
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2"] }
 
 # Message loop of the tray icon while no window is open and Alt codes (two
 # documented `unsafe` functions: wait_for_tray_message, install_alt_code_hook).

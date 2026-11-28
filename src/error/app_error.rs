@@ -50,13 +50,9 @@ pub enum AppError {
         source: toml::de::Error,
     },
 
-    /// The preferences could not be converted to TOML.
-    #[error("cannot serialize the settings: {0}")]
-    SettingsSerialize(#[source] toml::ser::Error),
-
-    /// An activity could not be converted to TOML.
-    #[error("cannot serialize the activity: {0}")]
-    ActivitySerialize(#[from] toml::ser::Error),
+    /// Data (an activity, the preferences) could not be converted to TOML.
+    #[error("cannot serialize the data: {0}")]
+    Serialize(#[from] toml::ser::Error),
 
     /// An activity does not respect the validation rules.
     #[error(transparent)]
@@ -75,6 +71,36 @@ pub enum AppError {
     ImageTooLarge {
         /// The maximum accepted size, in megabytes.
         max_megabytes: u64,
+    },
+
+    /// The file to import is not a valid export archive.
+    #[error("invalid export archive: {0}")]
+    InvalidArchive(String),
+
+    /// The export archive was written by a newer, incompatible version.
+    #[error("export format {found} is not supported (newest supported: {supported})")]
+    UnsupportedArchiveVersion {
+        /// Format version found in the archive.
+        found: u32,
+        /// Newest format version this application reads.
+        supported: u32,
+    },
+
+    /// The export archive, or one of its files, exceeds the size limit.
+    #[error("the export archive is too large (maximum {max_megabytes} MB)")]
+    ArchiveTooLarge {
+        /// The maximum accepted size, in megabytes.
+        max_megabytes: u64,
+    },
+
+    /// An activity of the export archive does not respect the validation rules.
+    #[error("invalid activity \"{name}\" in the export archive: {source}")]
+    ArchivedActivityInvalid {
+        /// Name of the invalid activity.
+        name: String,
+        /// The broken rule.
+        #[source]
+        source: crate::activity::ValidationError,
     },
 
     /// A destructive operation targeted a path outside the activities folder.

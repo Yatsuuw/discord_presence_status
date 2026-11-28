@@ -36,7 +36,7 @@ pub fn describe_app_error(error: &AppError, texts: &Translations) -> String {
                 ("detail", source.message()),
             ],
         ),
-        AppError::ActivitySerialize(source) | AppError::SettingsSerialize(source) => {
+        AppError::Serialize(source) => {
             fill(texts.error_serialize, &[("detail", &source.to_string())])
         }
         AppError::Validation(validation) => describe_validation_error(validation, texts),
@@ -49,6 +49,27 @@ pub fn describe_app_error(error: &AppError, texts: &Translations) -> String {
         AppError::ImageTooLarge { max_megabytes } => fill(
             texts.error_image_too_large,
             &[("max", &max_megabytes.to_string())],
+        ),
+        AppError::InvalidArchive(detail) => {
+            fill(texts.error_invalid_archive, &[("detail", detail)])
+        }
+        AppError::UnsupportedArchiveVersion { found, supported } => fill(
+            texts.error_archive_version,
+            &[
+                ("found", &found.to_string()),
+                ("supported", &supported.to_string()),
+            ],
+        ),
+        AppError::ArchiveTooLarge { max_megabytes } => fill(
+            texts.error_archive_too_large,
+            &[("max", &max_megabytes.to_string())],
+        ),
+        AppError::ArchivedActivityInvalid { name, source } => fill(
+            texts.error_archived_activity_invalid,
+            &[
+                ("name", name),
+                ("detail", &describe_validation_error(source, texts)),
+            ],
         ),
         AppError::OutsideActivitiesFolder(path) => fill(
             texts.error_outside_folder,

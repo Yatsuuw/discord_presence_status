@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 
 use crate::i18n::Language;
+use crate::transfer::ConflictPolicy;
 
 /// An action triggered by the user, produced by the views and applied by
 /// [`apply_action`](crate::ui::actions::apply_action).
@@ -27,8 +28,6 @@ pub enum UiAction {
     RequestDelete,
     /// Delete the activity being edited (after confirmation).
     ConfirmDelete,
-    /// Close the delete confirmation without deleting anything.
-    CancelDelete,
     /// Open the activities folder in the system file explorer.
     OpenActivitiesFolder,
     /// Read the activities folder again (after manual edits).
@@ -43,8 +42,14 @@ pub enum UiAction {
     Quit,
     /// Open the "About" dialog (version, copyright and license).
     ShowAbout,
-    /// Close the "About" dialog.
-    CloseAbout,
+    /// Close the open dialog without doing anything.
+    CloseDialog,
+    /// Save every activity in an export file chosen by the user.
+    ExportActivities,
+    /// Read activities from an export file chosen by the user.
+    ImportActivities,
+    /// Import the pending activities, handling name conflicts as given.
+    ConfirmImport(ConflictPolicy),
     /// Display the interface in this language and remember the choice.
     ChangeLanguage(Language),
 }

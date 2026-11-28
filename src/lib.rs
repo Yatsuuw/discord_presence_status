@@ -13,6 +13,7 @@
 //! | [`launch`]   | Launch modes and the restart in the background.          |
 //! | [`paths`]    | Where the application and its data live on disk.          |
 //! | [`storage`]  | Reading and writing activities in `user_activity/`.       |
+//! | [`transfer`] | Export and import of the activity list (ZIP archives).    |
 //! | [`presence`] | The background worker talking to the Discord client.      |
 //! | [`settings`] | User preferences kept between launches (language).        |
 //! | [`ui`]       | The desktop user interface.                               |
@@ -26,4 +27,5 @@ pub mod paths;
 pub mod presence;
 pub mod settings;
 pub mod storage;
+pub mod transfer;
 pub mod ui;

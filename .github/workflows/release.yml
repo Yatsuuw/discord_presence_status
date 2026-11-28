@@ -45,10 +45,7 @@ jobs:
           }
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-      - name: Install the Rust toolchain
-        run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
+      - uses: ./.github/actions/setup-rust
 
       - name: Run tests
         run: cargo test --locked
@@ -59,16 +56,8 @@ jobs:
       - name: Install Inno Setup
         run: ./scripts/install-inno-setup.ps1
 
-      - name: Build the installer and the portable archive
-        run: |
-          ./scripts/build-installer.ps1 -Version $env:VERSION
-          ./scripts/package-portable.ps1 -Version $env:VERSION
-
-      - name: Test both installation modes
-        run: |
-          $installer = "dist/DiscordPresenceStatus-$env:VERSION-setup-x64.exe"
-          ./scripts/test-installer.ps1 -Installer $installer -Scope CurrentUser
-          ./scripts/test-installer.ps1 -Installer $installer -Scope AllUsers
+      - name: Package and test both installation modes
+        run: ./scripts/package-release.ps1 -Version $env:VERSION
 
       - name: Write checksums
         run: ./scripts/write-checksums.ps1

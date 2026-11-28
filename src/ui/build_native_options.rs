@@ -9,10 +9,10 @@ use crate::ui::load_window_icon;
 use crate::ui::state::RepaintTarget;
 
 /// Initial size of the main window, in logical pixels.
-const INITIAL_SIZE: [f32; 2] = [900.0, 620.0];
+const INITIAL_SIZE: [f32; 2] = [1120.0, 760.0];
 
 /// Smallest size the main window can be resized to, in logical pixels.
-const MINIMUM_SIZE: [f32; 2] = [720.0, 480.0];
+const MINIMUM_SIZE: [f32; 2] = [820.0, 560.0];
 
 /// Returns the options used to create the main window.
 ///

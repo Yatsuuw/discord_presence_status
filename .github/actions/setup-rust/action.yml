@@ -1,0 +1,26 @@
+# Installs a Rust toolchain and makes it the default, for every workflow job.
+name: Set up Rust
+description: Install a Rust toolchain with the minimal profile and make it the default.
+
+inputs:
+  toolchain:
+    description: Toolchain to install, such as "stable" or "1.95".
+    default: stable
+  components:
+    description: Extra components, comma-separated (for example "clippy,rustfmt").
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Install the Rust toolchain
+      shell: pwsh
+      env:
+        TOOLCHAIN: ${{ inputs.toolchain }}
+        COMPONENTS: ${{ inputs.components }}
+      run: |
+        $arguments = @('toolchain', 'install', $env:TOOLCHAIN, '--profile', 'minimal')
+        if ($env:COMPONENTS) { $arguments += @('--component', $env:COMPONENTS) }
+        rustup @arguments
+        if ($LASTEXITCODE -ne 0) { throw 'rustup failed to install the toolchain.' }
+        rustup default $env:TOOLCHAIN

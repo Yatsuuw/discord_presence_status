@@ -2,9 +2,8 @@
 
 use crate::i18n::{Translations, describe_presence_error, fill_placeholders};
 use crate::presence::{PresenceStatus, current_unix_millis};
-use crate::ui::views::{
-    ERROR_COLOR, IDLE_COLOR, SUCCESS_COLOR, StatusDisplay, WARNING_COLOR, format_elapsed,
-};
+use crate::ui::theme::{DANGER_COLOR, IDLE_COLOR, SUCCESS_COLOR, WARNING_COLOR};
+use crate::ui::views::{StatusDisplay, format_elapsed};
 
 /// Describes `status` for the header, including the running timer.
 #[must_use]
@@ -44,7 +43,7 @@ pub fn describe_status(status: &PresenceStatus, texts: &Translations) -> StatusD
             activity_name,
             error,
         } => StatusDisplay {
-            color: ERROR_COLOR,
+            color: DANGER_COLOR,
             text: fill_placeholders(texts.status_rejected, &[("name", activity_name)]),
             detail: Some(describe_presence_error(error, texts)),
         },

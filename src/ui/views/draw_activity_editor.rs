@@ -1,51 +1,80 @@
 //! Drawing of the activity editor (central panel).
 
-use eframe::egui::{self, RichText, ScrollArea};
+use eframe::egui::{self, Panel, RichText, ScrollArea, TextStyle};
 
 use crate::i18n::Translations;
 use crate::ui::UiAction;
 use crate::ui::state::ActivityDraft;
-use crate::ui::views::{SUCCESS_COLOR, draw_activity_form, draw_editor_buttons};
+use crate::ui::theme::{SECTION_GAP, SUCCESS_COLOR};
+use crate::ui::views::{
+    draw_activity_form, draw_activity_preview, draw_badge, draw_editor_buttons,
+};
 
 /// Address of the Discord Developer Portal.
 const DEVELOPER_PORTAL_URL: &str = "https://discord.com/developers/applications";
 
-/// Draws the editor (title, form and buttons) and returns the action the user triggered.
+/// Width from which the preview sits next to the form instead of above it.
+const SIDE_BY_SIDE_WIDTH: f32 = 760.0;
+
+/// Share of the width given to the form when the preview is beside it.
+const FORM_SHARE: f32 = 0.6;
+
+/// Draws the editor: title, form, live preview and a pinned action bar.
 ///
-/// `is_active` tells whether this activity is the one displayed on Discord.
+/// * `is_active`: this activity is the one displayed on Discord;
+/// * `elapsed`: its Discord timer, shown in the preview.
 pub fn draw_activity_editor(
     ui: &mut egui::Ui,
     draft: &mut ActivityDraft,
     is_active: bool,
+    elapsed: &str,
     texts: &Translations,
 ) -> Option<UiAction> {
-    let mut action = None;
+    let mut actions: Vec<Option<UiAction>> = Vec::new();
 
-    ScrollArea::vertical().show(ui, |ui| {
-        ui.horizontal(|ui| {
-            ui.heading(if draft.folder.is_some() {
-                texts.editor_title_edit
-            } else {
-                texts.editor_title_new
-            });
-            if is_active {
-                ui.label(RichText::new(texts.live_badge).color(SUCCESS_COLOR));
-            }
-        });
+    Panel::bottom("editor_actions").show(ui, |ui| {
         ui.add_space(10.0);
-
-        action = draw_activity_form(ui, draft, texts);
-
-        ui.add_space(12.0);
-        ui.separator();
-        ui.add_space(4.0);
-
-        action = action.take().or(draw_editor_buttons(ui, is_active, texts));
-
-        ui.add_space(12.0);
-        ui.weak(texts.required_hint);
-        ui.hyperlink_to(texts.portal_link, DEVELOPER_PORTAL_URL);
+        actions.push(draw_editor_buttons(ui, is_active, texts));
+        ui.add_space(10.0);
     });
 
-    action
+    ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            ui.horizontal(|ui| {
+                let title = if draft.folder.is_some() {
+                    texts.editor_title_edit
+                } else {
+                    texts.editor_title_new
+                };
+                ui.label(RichText::new(title).text_style(TextStyle::Heading));
+                if is_active {
+                    draw_badge(ui, texts.live_badge, SUCCESS_COLOR);
+                }
+            });
+            ui.weak(texts.required_hint);
+            ui.add_space(SECTION_GAP);
+
+            if ui.available_width() >= SIDE_BY_SIDE_WIDTH {
+                let form_width = ui.available_width() * FORM_SHARE;
+                ui.horizontal_top(|ui| {
+                    ui.vertical(|ui| {
+                        ui.set_width(form_width);
+                        actions.push(draw_activity_form(ui, draft, texts));
+                    });
+                    ui.add_space(SECTION_GAP);
+                    ui.vertical(|ui| draw_activity_preview(ui, draft, elapsed, texts));
+                });
+            } else {
+                draw_activity_preview(ui, draft, elapsed, texts);
+                ui.add_space(SECTION_GAP);
+                actions.push(draw_activity_form(ui, draft, texts));
+            }
+
+            ui.add_space(SECTION_GAP);
+            ui.hyperlink_to(texts.portal_link, DEVELOPER_PORTAL_URL);
+            ui.add_space(SECTION_GAP);
+        });
+
+    actions.into_iter().flatten().next()
 }

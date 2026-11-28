@@ -2,6 +2,7 @@
 
 use std::path::Path;
 
+use crate::storage::find_activity;
 use crate::ui::state::{PresenceApp, draft_from_stored};
 
 /// Opens the activity stored in `folder` in the editor.
@@ -9,9 +10,5 @@ use crate::ui::state::{PresenceApp, draft_from_stored};
 /// Unsaved changes of the previously edited activity are discarded.
 pub fn select_activity(app: &mut PresenceApp, folder: &Path) {
     app.dialog = None;
-    app.draft = app
-        .activities
-        .iter()
-        .find(|stored| stored.folder == folder)
-        .map(draft_from_stored);
+    app.draft = find_activity(&app.activities, folder).map(draft_from_stored);
 }

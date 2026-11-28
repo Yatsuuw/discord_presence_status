@@ -2,29 +2,19 @@
 
 use std::path::Path;
 
-use crate::error::{AppError, io_error_at};
+use crate::error::AppError;
 use crate::settings::Settings;
-use crate::storage::ensure_directory;
+use crate::storage::write_toml_file;
 
 /// Comment written at the top of the settings file.
 const FILE_HEADER: &str = "# Preferences of Discord Presence Status.\n\n";
 
-/// Saves `settings` to `path`, creating its folder if needed.
-///
-/// The content goes through a temporary file, so a crash never leaves a
-/// half-written file behind.
+/// Saves `settings` to `path`, creating its folder if needed, safely (see
+/// [`write_file_atomically`](crate::storage::write_file_atomically)).
 ///
 /// # Errors
 ///
-/// Returns [`AppError::SettingsSerialize`] or [`AppError::Io`] on failure.
+/// Returns [`AppError::Serialize`] or [`AppError::Io`] on failure.
 pub fn save_settings(path: &Path, settings: &Settings) -> Result<(), AppError> {
-    let content = toml::to_string_pretty(settings).map_err(AppError::SettingsSerialize)?;
-
-    if let Some(folder) = path.parent() {
-        ensure_directory(folder)?;
-    }
-    let temporary_path = path.with_extension("toml.tmp");
-    std::fs::write(&temporary_path, format!("{FILE_HEADER}{content}"))
-        .map_err(io_error_at(&temporary_path))?;
-    std::fs::rename(&temporary_path, path).map_err(io_error_at(path))
+    write_toml_file(path, FILE_HEADER, settings)
 }

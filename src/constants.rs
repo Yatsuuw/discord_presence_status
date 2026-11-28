@@ -23,6 +23,30 @@ pub const CLI_ACTIVITY_OPTION: &str = "--activity";
 /// Command-line option giving the start of the Discord timer, in Unix milliseconds.
 pub const CLI_STARTED_AT_OPTION: &str = "--started-at";
 
+/// Version of the export archive layout, increased on incompatible changes.
+pub const ARCHIVE_FORMAT_VERSION: u32 = 1;
+
+/// Name of the file describing an export archive, at its root.
+pub const ARCHIVE_MANIFEST_NAME: &str = "manifest.toml";
+
+/// Folder of an export archive holding one sub-folder per activity.
+pub const ARCHIVE_ACTIVITIES_FOLDER: &str = "activities";
+
+/// File name proposed when exporting the activity list.
+pub const ARCHIVE_DEFAULT_FILE_NAME: &str = "discord-presence-activities.zip";
+
+/// File extension of export archives.
+pub const ARCHIVE_EXTENSION: &str = "zip";
+
+/// Largest export archive accepted for import, in bytes.
+pub const MAX_ARCHIVE_SIZE_BYTES: u64 = 256 * 1024 * 1024;
+
+/// Largest number of files accepted in an export archive.
+pub const MAX_ARCHIVE_ENTRIES: usize = 4096;
+
+/// Largest text file (manifest, activity) accepted in an export archive.
+pub const MAX_ARCHIVE_TEXT_FILE_BYTES: u64 = 64 * 1024;
+
 /// Name of the folder, inside the data root, that holds one sub-folder per activity.
 pub const ACTIVITIES_FOLDER_NAME: &str = "user_activity";
 

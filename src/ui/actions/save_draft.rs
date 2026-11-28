@@ -2,10 +2,11 @@
 
 use eframe::egui;
 
-use crate::i18n::{fill_placeholders, translations_for};
-use crate::presence::{PresenceCommand, PresenceRequest};
-use crate::storage::{StoredActivity, save_activity};
-use crate::ui::actions::{reload_activities, report_error, show_success};
+use crate::i18n::Translations;
+use crate::storage::{NewImage, StoredActivity, save_activity};
+use crate::ui::actions::{
+    refresh_active_presence, reload_activities, report_error, show_activity_notice,
+};
 use crate::ui::state::{PresenceApp, draft_from_stored, draft_to_activity};
 
 /// Saves the activity open in the editor and returns it on success.
@@ -20,7 +21,7 @@ pub fn save_draft(app: &mut PresenceApp, context: &egui::Context) -> Option<Stor
         &app.activities_directory,
         draft_to_activity(draft),
         previous_folder.as_deref(),
-        draft.new_image.as_deref(),
+        draft.new_image.as_deref().map(NewImage::File),
     );
 
     let stored = match result {
@@ -34,25 +35,15 @@ pub fn save_draft(app: &mut PresenceApp, context: &egui::Context) -> Option<Stor
     // The image file may have been replaced under the same name.
     context.forget_all_images();
 
-    if let Some(active) = app
-        .active
-        .as_mut()
-        .filter(|active| Some(&active.folder) == previous_folder.as_ref())
-    {
-        active.folder.clone_from(&stored.folder);
-        let request = PresenceRequest {
-            activity: stored.activity.clone(),
-            started_at_millis: active.started_at_millis,
-        };
-        let _ = app.presence.commands.send(PresenceCommand::Show(request));
+    if let Some(previous_folder) = &previous_folder {
+        refresh_active_presence(app, previous_folder, &stored);
     }
-
     reload_activities(app);
     app.draft = Some(draft_from_stored(&stored));
-    let texts = translations_for(app.language);
-    show_success(
+    show_activity_notice(
         app,
-        fill_placeholders(texts.notice_saved, &[("name", &stored.activity.name)]),
+        |texts: &Translations| texts.notice_saved,
+        &stored.activity.name,
     );
     Some(stored)
 }

@@ -1,60 +1,62 @@
-//! Drawing of the action buttons of the activity editor.
+//! Drawing of the action bar of the activity editor.
 
-use eframe::egui::{self, Align, Layout};
+use eframe::egui::{self, Align, Button, Layout, RichText};
 
 use crate::i18n::Translations;
 use crate::ui::UiAction;
+use crate::ui::views::{ButtonKind, action_button, styled_button};
 
-/// Draws the Save / Start / Stop / Delete buttons.
+/// Draws the Start / Stop, Save and Delete buttons.
 ///
-/// The Start button becomes Stop when the activity is displayed on Discord.
+/// "Start on Discord" is the main action; it becomes "Stop" while the
+/// activity is displayed.
 pub fn draw_editor_buttons(
     ui: &mut egui::Ui,
     is_active: bool,
     texts: &Translations,
 ) -> Option<UiAction> {
-    let mut action = None;
-
+    let mut actions: Vec<Option<UiAction>> = Vec::new();
     ui.horizontal(|ui| {
+        let (main, main_kind, main_help, main_action) = if is_active {
+            (
+                texts.stop_button,
+                ButtonKind::Danger,
+                texts.stop_help,
+                UiAction::StopPresence,
+            )
+        } else {
+            (
+                texts.start_button,
+                ButtonKind::Primary,
+                texts.start_help,
+                UiAction::StartPresence,
+            )
+        };
+        actions.push(action_button(
+            ui,
+            styled_button(main, main_kind),
+            main_help,
+            main_action,
+        ));
+
         let save_help = if is_active {
             texts.save_help_active
         } else {
             texts.save_help
         };
-        if ui
-            .button(texts.save_button)
-            .on_hover_text(save_help)
-            .clicked()
-        {
-            action = Some(UiAction::Save);
-        }
-
-        if is_active {
-            if ui
-                .button(texts.stop_button)
-                .on_hover_text(texts.stop_help)
-                .clicked()
-            {
-                action = Some(UiAction::StopPresence);
-            }
-        } else if ui
-            .button(texts.start_button)
-            .on_hover_text(texts.start_help)
-            .clicked()
-        {
-            action = Some(UiAction::StartPresence);
-        }
+        let save = styled_button(texts.save_button, ButtonKind::Secondary);
+        actions.push(action_button(ui, save, save_help, UiAction::Save));
 
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if ui
-                .button(texts.delete_button)
-                .on_hover_text(texts.delete_help)
-                .clicked()
-            {
-                action = Some(UiAction::RequestDelete);
-            }
+            let label = RichText::new(texts.delete_button).color(ui.visuals().error_fg_color);
+            let delete = Button::new(label).frame(false);
+            actions.push(action_button(
+                ui,
+                delete,
+                texts.delete_help,
+                UiAction::RequestDelete,
+            ));
         });
     });
-
-    action
+    actions.into_iter().flatten().next()
 }

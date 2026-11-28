@@ -3,8 +3,8 @@
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 
 use crate::presence::{
-    PresenceCommand, PresenceStatus, RepaintNotifier, WorkerState, close_discord_connection,
-    next_wake_delay, sync_presence,
+    PresenceCommand, PresenceStatus, RepaintNotifier, WorkerState, next_wake_delay,
+    release_discord_connection, sync_presence,
 };
 
 /// Runs the presence worker until it receives [`PresenceCommand::Shutdown`].
@@ -39,16 +39,12 @@ pub fn run_presence_worker(
             }
             Ok(PresenceCommand::Clear) => {
                 state.desired = None;
-                if let Some(connection) = state.connection.take() {
-                    close_discord_connection(connection);
-                }
+                release_discord_connection(&mut state);
                 report(PresenceStatus::Idle);
                 continue;
             }
             Ok(PresenceCommand::Shutdown) | Err(RecvTimeoutError::Disconnected) => {
-                if let Some(connection) = state.connection.take() {
-                    close_discord_connection(connection);
-                }
+                release_discord_connection(&mut state);
                 break;
             }
             Err(RecvTimeoutError::Timeout) => {}

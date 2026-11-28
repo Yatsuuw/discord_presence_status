@@ -6,7 +6,9 @@ use crate::i18n::Language;
 use crate::presence::{PresenceHandle, PresenceStatus};
 use crate::storage::StoredActivity;
 use crate::ui::keyboard::SharedAltCodeInput;
-use crate::ui::state::{ActivePresence, ActivityDraft, Dialog, Notice, RepaintTarget, WindowExit};
+use crate::ui::state::{
+    ActivePresence, ActivityDraft, Dialog, Notice, PendingImport, RepaintTarget, WindowExit,
+};
 use crate::ui::tray::SystemTray;
 
 /// Everything the user interface knows.
@@ -34,6 +36,8 @@ pub struct PresenceApp {
     pub active: Option<ActivePresence>,
     /// The modal dialog currently open, if any.
     pub dialog: Option<Dialog>,
+    /// The import waiting for a decision about conflicts, if any.
+    pub pending_import: Option<PendingImport>,
     /// The tray icon, or `None` when it could not be created (and in tests).
     pub tray: Option<SystemTray>,
     /// Why the main window is closing, once the user asked for it.

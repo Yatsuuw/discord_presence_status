@@ -36,8 +36,6 @@ pub struct Translations {
     pub new_activity_help: &'static str,
     /// Shown when the list is empty.
     pub no_activity_yet: &'static str,
-    /// Marker next to the displayed activity.
-    pub live_marker: &'static str,
     /// Title shown when no activity is open.
     pub welcome_title: &'static str,
     /// Text shown when no activity is open.
@@ -238,4 +236,76 @@ pub struct Translations {
     pub about_discord_notice: &'static str,
     /// Button closing a dialog.
     pub close_button: &'static str,
+    /// Subtitle under the application name.
+    pub app_tagline: &'static str,
+    /// Button importing activities.
+    pub import_button: &'static str,
+    /// Tooltip of the import button.
+    pub import_help: &'static str,
+    /// Button exporting activities.
+    pub export_button: &'static str,
+    /// Tooltip of the export button.
+    pub export_help: &'static str,
+    /// Tooltip of the export button when there is nothing to export.
+    pub export_disabled_help: &'static str,
+    /// Title of the export file dialog.
+    pub export_dialog_title: &'static str,
+    /// Title of the import file dialog.
+    pub import_dialog_title: &'static str,
+    /// Name of the file filter of the export dialogs.
+    pub archive_filter_name: &'static str,
+    /// Title of the import conflict dialog.
+    pub import_conflict_title: &'static str,
+    /// Text of the import conflict dialog. `{count}`, `{names}`.
+    pub import_conflict_message: &'static str,
+    /// Question of the import conflict dialog.
+    pub import_conflict_question: &'static str,
+    /// Button replacing existing activities.
+    pub import_replace_button: &'static str,
+    /// Button keeping existing activities.
+    pub import_keep_button: &'static str,
+    /// After exporting. `{count}`, `{file}`.
+    pub notice_exported: &'static str,
+    /// After importing. `{added}`, `{replaced}`, `{skipped}`.
+    pub notice_imported: &'static str,
+    /// When the imported file holds no activity.
+    pub notice_import_empty: &'static str,
+    /// Title of the identity section of the editor.
+    pub section_identity_title: &'static str,
+    /// Description of the identity section.
+    pub section_identity_description: &'static str,
+    /// Title of the text section of the editor.
+    pub section_text_title: &'static str,
+    /// Description of the text section.
+    pub section_text_description: &'static str,
+    /// Title of the image section of the editor.
+    pub section_image_title: &'static str,
+    /// Description of the image section.
+    pub section_image_description: &'static str,
+    /// Title of the preview card.
+    pub preview_title: &'static str,
+    /// Caption of the preview card.
+    pub preview_caption: &'static str,
+    /// Timer of the preview. `{elapsed}`.
+    pub preview_elapsed: &'static str,
+    /// Name shown in the preview while the name is empty.
+    pub preview_placeholder_name: &'static str,
+    /// Title of the getting-started steps.
+    pub welcome_steps_title: &'static str,
+    /// First getting-started step.
+    pub welcome_step_portal: &'static str,
+    /// Second getting-started step.
+    pub welcome_step_create: &'static str,
+    /// Third getting-started step.
+    pub welcome_step_start: &'static str,
+    /// Import button of the welcome screen.
+    pub welcome_import_button: &'static str,
+    /// Invalid export file. `{detail}`.
+    pub error_invalid_archive: &'static str,
+    /// Export from a newer version. `{found}`, `{supported}`.
+    pub error_archive_version: &'static str,
+    /// Export file too large. `{max}`.
+    pub error_archive_too_large: &'static str,
+    /// Invalid activity in an export file. `{name}`, `{detail}`.
+    pub error_archived_activity_invalid: &'static str,
 }

@@ -2,9 +2,10 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::activity::sanitize_folder_name;
 use crate::error::{AppError, io_error_at};
-use crate::storage::{ensure_directory, ensure_inside_activities_directory, is_same_folder};
+use crate::storage::{
+    activity_folder_path, ensure_directory, ensure_inside_activities_directory, is_same_folder,
+};
 
 /// Returns the folder an activity named `name` must be saved in.
 ///
@@ -24,7 +25,7 @@ pub fn prepare_activity_folder(
     previous_folder: Option<&Path>,
 ) -> Result<PathBuf, AppError> {
     ensure_directory(activities_directory)?;
-    let target = activities_directory.join(sanitize_folder_name(name.trim()));
+    let target = activity_folder_path(activities_directory, name);
     let previous_folder = previous_folder.filter(|folder| folder.is_dir());
 
     match previous_folder {

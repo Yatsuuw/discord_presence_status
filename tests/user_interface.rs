@@ -1,20 +1,13 @@
 //! End-to-end tests of the user interface, run headless with `egui_kittest`.
 
-use discord_presence_status::storage::read_activity_file;
-use discord_presence_status::ui::build_presence_app;
-use discord_presence_status::ui::state::PresenceApp;
+use discord_presence_status::storage::{read_activity_file, save_activity};
+use discord_presence_status::transfer::ArchivedActivity;
+use discord_presence_status::ui::state::{Dialog, PendingImport};
 use eframe::egui;
-use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
-fn harness(activities: &std::path::Path) -> Harness<'static, PresenceApp> {
-    let folder = activities.to_path_buf();
-    Harness::builder()
-        .with_size([900.0, 640.0])
-        .build_eframe(move |creation_context| {
-            build_presence_app(Some(&creation_context.egui_ctx), &folder).expect("build the app")
-        })
-}
+mod common;
+use common::interface_harness as harness;
 
 #[test]
 fn creates_saves_and_deletes_an_activity() {
@@ -119,7 +112,7 @@ fn switches_to_french_and_remembers_it() {
 }
 
 #[test]
-fn explains_every_field_with_a_help_icon() {
+fn shows_help_under_every_field() {
     let root = tempfile::tempdir().expect("temporary folder");
     let mut harness = harness(root.path());
     harness.run();
@@ -175,4 +168,33 @@ fn shows_the_copyright_in_french() {
     harness.get_by_label("À propos").click();
     harness.run();
     harness.get_by_label("\u{a9} 2026 Yatsuu. Tous droits réservés.");
+}
+
+#[test]
+fn asks_before_replacing_imported_activities() {
+    let root = tempfile::tempdir().expect("temporary folder");
+    let activities = root.path().join("user_activity");
+    save_activity(&activities, common::sample_activity("Coding"), None, None).expect("save");
+    let mut imported = common::sample_activity("Coding");
+    imported.details = Some("Imported version".to_owned());
+
+    let mut harness = harness(root.path());
+    harness.run();
+    harness.state_mut().pending_import = Some(PendingImport {
+        activities: vec![ArchivedActivity {
+            activity: imported,
+            image: None,
+        }],
+        conflicts: vec!["Coding".to_owned()],
+    });
+    harness.state_mut().dialog = Some(Dialog::ImportConflicts);
+    harness.run();
+
+    harness.get_by_label("Some activities already exist");
+    harness.get_by_label("Replace mine").click();
+    harness.run();
+
+    let saved = read_activity_file(&activities.join("Coding")).expect("read");
+    assert_eq!(saved.details.as_deref(), Some("Imported version"));
+    harness.get_by_label("Import finished: 0 added, 1 replaced, 0 kept unchanged.");
 }
