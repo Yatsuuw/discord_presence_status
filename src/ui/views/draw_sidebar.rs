@@ -4,6 +4,7 @@ use std::path::Path;
 
 use eframe::egui::{self, Align, Button, Layout, RichText, ScrollArea, TextStyle, vec2};
 
+use crate::artwork::SharedArtworkCache;
 use crate::i18n::Translations;
 use crate::storage::StoredActivity;
 use crate::ui::UiAction;
@@ -25,6 +26,7 @@ pub fn draw_sidebar(
     load_errors: &[String],
     selected: Option<&Path>,
     active: Option<&Path>,
+    artwork: &SharedArtworkCache,
     texts: &Translations,
 ) -> Option<UiAction> {
     let mut actions: Vec<Option<UiAction>> = Vec::new();
@@ -92,8 +94,14 @@ pub fn draw_sidebar(
             for stored in activities {
                 let is_selected = selected == Some(stored.folder.as_path());
                 let is_active = active == Some(stored.folder.as_path());
-                let clicked = draw_activity_card(ui, stored, is_selected, is_active, texts);
-                actions.push(clicked.then(|| UiAction::Select(stored.folder.clone())));
+                actions.push(draw_activity_card(
+                    ui,
+                    stored,
+                    is_selected,
+                    is_active,
+                    artwork,
+                    texts,
+                ));
             }
             for error in load_errors {
                 ui.add_space(6.0);

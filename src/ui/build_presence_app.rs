@@ -64,6 +64,7 @@ pub fn build_presence_app(
         window_exit: None,
         repaint_target,
         alt_code_input: Arc::default(),
+        artwork: Arc::default(),
     };
     reload_activities(&mut app);
     if let Err(error) = settings {

@@ -5,7 +5,9 @@ use eframe::egui;
 use crate::i18n::Translations;
 use crate::ui::UiAction;
 use crate::ui::state::ActivityDraft;
-use crate::ui::views::{ButtonKind, action_button, draw_activity_avatar, styled_button};
+use crate::ui::views::{
+    ButtonKind, action_button, draw_activity_avatar, local_image_uri, styled_button,
+};
 
 /// Size of the preview, in logical pixels.
 const PREVIEW_SIZE: f32 = 72.0;
@@ -21,12 +23,8 @@ pub fn draw_image_picker(
 ) -> Option<UiAction> {
     let mut action = None;
     ui.horizontal(|ui| {
-        draw_activity_avatar(
-            ui,
-            draft.preview_image.as_deref(),
-            &draft.name,
-            PREVIEW_SIZE,
-        );
+        let image = draft.preview_image.as_deref().map(local_image_uri);
+        draw_activity_avatar(ui, image.as_deref(), &draft.name, PREVIEW_SIZE);
         ui.vertical(|ui| {
             if draft.preview_image.is_none() {
                 ui.weak(texts.no_image);

@@ -22,11 +22,13 @@ const FORM_SHARE: f32 = 0.6;
 /// Draws the editor: title, form, live preview and a pinned action bar.
 ///
 /// * `is_active`: this activity is the one displayed on Discord;
+/// * `image`: the picture of the preview;
 /// * `elapsed`: its Discord timer, shown in the preview.
 pub fn draw_activity_editor(
     ui: &mut egui::Ui,
     draft: &mut ActivityDraft,
     is_active: bool,
+    image: Option<&str>,
     elapsed: &str,
     texts: &Translations,
 ) -> Option<UiAction> {
@@ -63,10 +65,10 @@ pub fn draw_activity_editor(
                         actions.push(draw_activity_form(ui, draft, texts));
                     });
                     ui.add_space(SECTION_GAP);
-                    ui.vertical(|ui| draw_activity_preview(ui, draft, elapsed, texts));
+                    ui.vertical(|ui| draw_activity_preview(ui, draft, image, elapsed, texts));
                 });
             } else {
-                draw_activity_preview(ui, draft, elapsed, texts);
+                draw_activity_preview(ui, draft, image, elapsed, texts);
                 ui.add_space(SECTION_GAP);
                 actions.push(draw_activity_form(ui, draft, texts));
             }

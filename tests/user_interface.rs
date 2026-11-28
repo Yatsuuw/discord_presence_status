@@ -44,14 +44,10 @@ fn creates_saves_and_deletes_an_activity() {
     assert_eq!(saved.details.as_deref(), Some("Building a desktop app"));
     harness.get_by_label("\"Rust programming\" saved.");
 
-    harness.get_by_label("Delete").click();
+    harness.get_by_label("Delete the activity").click();
     harness.run();
     harness.get_by_label("Delete this activity?");
-    harness
-        .get_all_by_label("Delete")
-        .last()
-        .expect("confirm button")
-        .click();
+    harness.get_by_label("Delete").click();
     harness.run();
 
     assert!(!folder.exists());
@@ -197,4 +193,46 @@ fn asks_before_replacing_imported_activities() {
     let saved = read_activity_file(&activities.join("Coding")).expect("read");
     assert_eq!(saved.details.as_deref(), Some("Imported version"));
     harness.get_by_label("Import finished: 0 added, 1 replaced, 0 kept unchanged.");
+}
+
+#[test]
+fn offers_start_stop_and_delete_on_right_click() {
+    let root = tempfile::tempdir().expect("temporary folder");
+    let activities = root.path().join("user_activity");
+    save_activity(&activities, common::sample_activity("Coding"), None, None).expect("save");
+    let mut harness = harness(root.path());
+    harness.run();
+
+    harness
+        .get_by_role_and_label(egui::accesskit::Role::Button, "Coding")
+        .click_secondary();
+    harness.run();
+    harness.get_by_label("Start the activity");
+    harness.get_by_label("Stop the activity");
+    harness.get_by_label("Delete the activity").click();
+    harness.run();
+
+    harness.get_by_label("Delete this activity?");
+    assert_eq!(harness.state().dialog, Some(Dialog::DeleteConfirmation));
+    assert!(harness.state().draft.is_some(), "the activity is opened");
+}
+
+#[test]
+fn goes_back_home() {
+    let root = tempfile::tempdir().expect("temporary folder");
+    let mut harness = harness(root.path());
+    harness.run();
+    harness
+        .get_all_by_label("+ New activity")
+        .next()
+        .expect("button")
+        .click();
+    harness.run();
+    harness.get_by_label("New activity");
+
+    harness.get_by_label("Home").click();
+    harness.run();
+
+    assert!(harness.state().draft.is_none());
+    harness.get_by_label("Show the world what you are up to");
 }

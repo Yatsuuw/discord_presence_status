@@ -12,11 +12,14 @@ const IMAGE_SIZE: f32 = 80.0;
 
 /// Draws a card previewing the edited activity, updated while typing.
 ///
-/// `elapsed` is the Discord timer of the activity (`00:00` when it is not
-/// displayed).
+/// * `image`: the picture to show (see
+///   [`preview_image_uri`](crate::ui::views::preview_image_uri));
+/// * `elapsed`: the Discord timer of the activity (`00:00` when it is not
+///   displayed).
 pub fn draw_activity_preview(
     ui: &mut egui::Ui,
     draft: &ActivityDraft,
+    image: Option<&str>,
     elapsed: &str,
     texts: &Translations,
 ) {
@@ -36,12 +39,7 @@ pub fn draw_activity_preview(
                 ui.label(RichText::new(kind).small().strong());
                 ui.add_space(4.0);
                 ui.horizontal(|ui| {
-                    draw_activity_avatar(
-                        ui,
-                        draft.preview_image.as_deref(),
-                        &draft.name,
-                        IMAGE_SIZE,
-                    );
+                    draw_activity_avatar(ui, image, &draft.name, IMAGE_SIZE);
                     ui.vertical(|ui| {
                         ui.spacing_mut().item_spacing.y = 3.0;
                         let name = draft.name.trim();

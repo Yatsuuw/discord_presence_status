@@ -7,6 +7,7 @@
 mod accent_palette;
 mod apply_theme;
 mod build_visuals;
+mod configure_interaction;
 mod configure_spacing;
 mod configure_text_styles;
 mod install_fonts;
@@ -18,6 +19,7 @@ pub use accent_palette::{
 };
 pub use apply_theme::apply_theme;
 pub use build_visuals::build_visuals;
+pub use configure_interaction::configure_interaction;
 pub use configure_spacing::configure_spacing;
 pub use configure_text_styles::configure_text_styles;
 pub use install_fonts::install_fonts;

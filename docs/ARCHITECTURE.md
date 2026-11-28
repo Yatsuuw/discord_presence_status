@@ -11,6 +11,7 @@ src/
 ├── lib.rs         Declares the modules below.
 ├── constants.rs   Every tunable value (names, limits, intervals).
 ├── activity/      The activity model and its validation rules.
+├── artwork/       The images Discord shows (web addresses and asset keys).
 ├── error/         AppError, the single error type.
 ├── i18n/          Every text of the interface, in each supported language.
 ├── launch/        Launch modes and the restart in the background (--background).
@@ -233,6 +234,30 @@ the presence worker and the tray icon can wake the window up
   exists, an activity is displayed and the user did not choose **Quit**.
 - **Quit** sets `WindowExit::Quit` and closes the window; `run_app` then
   runs `shutdown_presence_worker` (clearing the presence) and drops the icon.
+
+## Images shown in the interface
+
+`ui::views::draw_activity_avatar` loads an image (local file or web address)
+with `try_load_texture` and draws the activity's initial while it loads or if
+it fails, so a loading error is never displayed. `egui_extras` loads
+`file://` addresses (built by `local_image_uri`, which needs three slashes
+on Windows) and `https://` addresses (its `http` feature).
+
+The `artwork` module finds the image Discord displays (`discord_image_url`):
+a `https://` reference is used as is; an asset key is looked up in a
+`SharedArtworkCache` filled by `request_application_assets`, which downloads
+the public image list of the application once
+(`https://discord.com/api/v10/oauth2/applications/<id>/assets`) and builds
+`https://cdn.discordapp.com/app-assets/<id>/<asset id>.png`. Downloads are
+started by `request_missing_artwork` on every frame of the window only, so
+nothing is downloaded while the application runs behind the tray icon.
+
+Cards prefer the local image (`card_image_uri`); the preview prefers the
+Discord image of the saved activity (`preview_image_uri`), so that nothing is
+downloaded at every keystroke.
+
+Web links (About dialog, Developer Portal) are opened by eframe's `links`
+feature.
 
 ## Keyboard: Alt codes
 

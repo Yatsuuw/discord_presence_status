@@ -17,8 +17,9 @@ path = "src/main.rs"
 
 [dependencies]
 discord-rich-presence = "1.1"
-eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow"] }
-egui_extras = { version = "0.37", default-features = false, features = ["file", "image"] }
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links"] }
+egui_extras = { version = "0.37", default-features = false, features = ["file", "http", "image"] }
+ehttp = { version = "0.7", default-features = false }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 rfd = "0.18"
 serde = { version = "1", features = ["derive"] }

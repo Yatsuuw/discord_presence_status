@@ -5,9 +5,10 @@ use eframe::egui;
 use crate::ui::UiAction;
 use crate::ui::actions::{
     apply_import, change_language, close_dialog, create_new_activity, delete_selected_activity,
-    export_activities_to_file, hide_to_tray, import_activities_from_file, open_activities_folder,
-    pick_image, quit_application, reload_activities, save_draft, select_activity, show_window,
-    start_activity, start_selected_activity, stop_presence,
+    export_activities_to_file, go_home, hide_to_tray, import_activities_from_file,
+    open_activities_folder, pick_image, quit_application, reload_activities,
+    request_delete_activity, save_draft, select_activity, show_window, start_activity,
+    start_selected_activity, stop_presence,
 };
 use crate::ui::state::{Dialog, PresenceApp};
 
@@ -29,6 +30,8 @@ pub fn apply_action(app: &mut PresenceApp, action: UiAction, context: &egui::Con
         UiAction::Reload => reload_activities(app),
         UiAction::DismissNotice => app.notice = None,
         UiAction::ShowAbout => app.dialog = Some(Dialog::About),
+        UiAction::RequestDeleteActivity(folder) => request_delete_activity(app, &folder),
+        UiAction::GoHome => go_home(app),
         UiAction::CloseDialog => close_dialog(app),
         UiAction::ExportActivities => export_activities_to_file(app),
         UiAction::ImportActivities => import_activities_from_file(app),

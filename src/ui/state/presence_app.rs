@@ -2,6 +2,7 @@
 
 use std::path::PathBuf;
 
+use crate::artwork::SharedArtworkCache;
 use crate::i18n::Language;
 use crate::presence::{PresenceHandle, PresenceStatus};
 use crate::storage::StoredActivity;
@@ -46,4 +47,6 @@ pub struct PresenceApp {
     pub repaint_target: RepaintTarget,
     /// Alt code corrections waiting for the next frame.
     pub alt_code_input: SharedAltCodeInput,
+    /// Images of the Discord applications, downloaded for the interface.
+    pub artwork: SharedArtworkCache,
 }

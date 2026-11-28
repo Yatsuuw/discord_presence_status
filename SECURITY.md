@@ -15,7 +15,10 @@ released, the advisory is published with credit to you if you wish.
 
 ## Scope
 
-Discord Presence Status only talks to the Discord desktop application running
-on the same computer (through its local IPC pipe) and only reads and writes
-files inside its activities folder. Reports about anything that breaks these
+Discord Presence Status sends activities only to the Discord desktop
+application running on the same computer (through its local IPC pipe), and
+only reads and writes files inside its activities folder and the export files
+the user chooses. While its window is open, it downloads the images shown in
+the interface: the `https://` addresses typed by the user, and the image list
+of the user's Discord applications from Discord's public API. Reports about anything that breaks these
 boundaries are especially welcome.

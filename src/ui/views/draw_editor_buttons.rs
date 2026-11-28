@@ -48,7 +48,8 @@ pub fn draw_editor_buttons(
         actions.push(action_button(ui, save, save_help, UiAction::Save));
 
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let label = RichText::new(texts.delete_button).color(ui.visuals().error_fg_color);
+            let label =
+                RichText::new(texts.delete_activity_button).color(ui.visuals().error_fg_color);
             let delete = Button::new(label).frame(false);
             actions.push(action_button(
                 ui,

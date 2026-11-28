@@ -74,7 +74,7 @@ recognise your activities. Discord itself does not see it.
 1. Make sure the Discord desktop app is running and that
    **User Settings → Activity Privacy → Share your detected activities with
    others** is enabled.
-2. Select the activity and click **Start on Discord**.
+2. Select the activity and click **Start the activity**.
 
 The header shows the state of the presence:
 
@@ -86,8 +86,17 @@ The header shows the state of the presence:
 | *Discord refused "…"* | Discord rejected the activity, usually because of a wrong Application ID. The reason is shown below. |
 
 While an activity is displayed you can edit it and click **Save**: Discord is
-updated immediately and the timer keeps running. Click **Stop** to remove it,
-or start another activity to switch.
+updated immediately and the timer keeps running. Click **Stop the activity**
+to remove it, or start another activity to switch.
+
+**Right-click an activity** in the list for a quick menu: **Start the
+activity**, **Stop the activity** and **Delete the activity** (a confirmation
+is asked). The **Home** button at the top brings back the welcome screen.
+
+The **Preview** card shows the Discord image of the saved activity: a
+`https://` address is shown as is, and an image uploaded in the Developer
+Portal is fetched from Discord using its key. Without a Discord image, the
+local image stands in for it.
 
 ## Keep it running in the system tray
 

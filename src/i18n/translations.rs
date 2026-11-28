@@ -112,15 +112,15 @@ pub struct Translations {
     pub save_help: &'static str,
     /// Tooltip of the save button while the activity is displayed.
     pub save_help_active: &'static str,
-    /// Button displaying the activity on Discord.
+    /// Button and menu entry displaying the activity on Discord.
     pub start_button: &'static str,
     /// Tooltip of the start button.
     pub start_help: &'static str,
-    /// Button removing the activity from Discord.
+    /// Button and menu entry removing the activity from Discord.
     pub stop_button: &'static str,
     /// Tooltip of the stop button.
     pub stop_help: &'static str,
-    /// Delete button.
+    /// Confirmation button of the delete dialog.
     pub delete_button: &'static str,
     /// Tooltip of the delete button.
     pub delete_help: &'static str,
@@ -308,4 +308,12 @@ pub struct Translations {
     pub error_archive_too_large: &'static str,
     /// Invalid activity in an export file. `{name}`, `{detail}`.
     pub error_archived_activity_invalid: &'static str,
+    /// Button and menu entry deleting an activity.
+    pub delete_activity_button: &'static str,
+    /// Button going back to the home screen.
+    pub home_button: &'static str,
+    /// Tooltip of the home button.
+    pub home_help: &'static str,
+    /// Accessibility hint of an activity card.
+    pub activity_menu_help: &'static str,
 }

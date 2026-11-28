@@ -7,6 +7,7 @@
 //! | Module       | Responsibility                                            |
 //! |--------------|-----------------------------------------------------------|
 //! | [`activity`] | The activity model and its validation rules.              |
+//! | [`artwork`]  | The images Discord shows (addresses and asset keys).      |
 //! | [`constants`]| Application-wide constant values.                         |
 //! | [`error`]    | The single error type shared by the whole application.    |
 //! | [`i18n`]     | Translation of every text of the interface.               |
@@ -19,6 +20,7 @@
 //! | [`ui`]       | The desktop user interface.                               |
 
 pub mod activity;
+pub mod artwork;
 pub mod constants;
 pub mod error;
 pub mod i18n;

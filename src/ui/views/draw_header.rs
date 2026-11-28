@@ -6,14 +6,16 @@ use crate::constants::APP_DISPLAY_NAME;
 use crate::i18n::{Language, Translations, describe_presence_error};
 use crate::presence::PresenceStatus;
 use crate::ui::UiAction;
-use crate::ui::views::{describe_status, draw_badge, draw_language_selector};
+use crate::ui::views::{
+    ButtonKind, action_button, describe_status, draw_badge, draw_language_selector, styled_button,
+};
 use crate::ui::window_icon_png;
 
 /// Size of the application logo, in logical pixels.
 const LOGO_SIZE: f32 = 36.0;
 
-/// Draws the application logo and name, the language selector and the
-/// presence status. Returns the action triggered by the language selector.
+/// Draws the application logo and name, the "Home" button, the language
+/// selector and the presence status, and returns the action triggered.
 pub fn draw_header(
     ui: &mut egui::Ui,
     status: &PresenceStatus,
@@ -31,8 +33,13 @@ pub fn draw_header(
             ui.label(RichText::new(APP_DISPLAY_NAME).text_style(TextStyle::Heading));
             ui.weak(texts.app_tagline);
         });
+        ui.add_space(12.0);
+        let home = styled_button(texts.home_button, ButtonKind::Secondary);
+        action = action_button(ui, home, texts.home_help, UiAction::GoHome);
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            action = draw_language_selector(ui, language, texts);
+            action = action
+                .take()
+                .or(draw_language_selector(ui, language, texts));
             ui.add_space(8.0);
             let badge = draw_badge(ui, &display.text, display.color);
             if let Some(detail) = &display.detail {

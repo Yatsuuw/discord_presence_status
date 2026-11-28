@@ -20,6 +20,8 @@ allow = [
     "BSD-2-Clause",
     "BSD-3-Clause",
     "BSL-1.0",
+    # Root certificates of webpki-roots (HTTPS image downloads): permissive data license.
+    "CDLA-Permissive-2.0",
     "ISC",
     "MIT",
     "OFL-1.1",

@@ -17,8 +17,9 @@ Discord profile — with a name, a description, an image and Discord's elapsed t
 - **Discord timer** — the "elapsed" counter starts when you start an activity
   and keeps running while you edit it.
 - **Stored locally** — every activity lives in its own folder,
-  `user_activity/<name>/activity.toml`, next to its optional image. Nothing is
-  sent anywhere except to the Discord app running on your computer.
+  `user_activity/<name>/activity.toml`, next to its optional image. Your
+  activities are only sent to the Discord app running on your computer; the
+  window just downloads the Discord image of your activities to show it.
 - **Resilient** — start Discord after the application, or restart it: the
   activity comes back automatically.
 - **Runs in the system tray** — while an activity is displayed, closing the
@@ -61,7 +62,7 @@ installation and how to verify your download.
    and copy its **Application ID**.
 2. Open Discord Presence Status, click **+ New activity**, fill in the name,
    the Application ID and the description.
-3. Click **Start on Discord**. Your profile now shows the activity.
+3. Click **Start the activity**. Your profile now shows it.
 
 The full walkthrough, including how to add images, is in the
 [user guide](docs/USER_GUIDE.md).

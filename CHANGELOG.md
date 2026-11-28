@@ -6,6 +6,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Right-click menu on the activities of the list: start, stop or delete the
+  activity.
+- A "Home" button in the header to come back to the welcome screen.
+- The preview and the activity cards show the Discord image: a `https://`
+  address, or an image uploaded in the Developer Portal (fetched from
+  Discord's public API using its key).
+
+### Changed
+
+- The editor buttons are named like the menu entries: "Start the activity",
+  "Stop the activity" and "Delete the activity".
+- Texts of the interface can no longer be selected by mistake, and the cursor
+  becomes a hand over the activity cards.
+
+### Fixed
+
+- The links of the "About" dialog and of the editor did not open the browser.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added

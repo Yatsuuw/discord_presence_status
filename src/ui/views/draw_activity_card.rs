@@ -1,13 +1,16 @@
 //! Drawing of one activity in the side list.
 
 use eframe::egui::{
-    self, Color32, CornerRadius, Frame, Margin, RichText, Role, Sense, StrokeKind, WidgetInfo,
+    self, Color32, CornerRadius, CursorIcon, Frame, Margin, RichText, Role, Sense, StrokeKind,
+    WidgetInfo,
 };
 
+use crate::artwork::SharedArtworkCache;
 use crate::i18n::{Translations, activity_kind_label};
-use crate::storage::{StoredActivity, local_image_path};
+use crate::storage::StoredActivity;
+use crate::ui::UiAction;
 use crate::ui::theme::{ACCENT_COLOR, CONTROL_RADIUS, SUCCESS_COLOR};
-use crate::ui::views::{draw_activity_avatar, draw_status_dot};
+use crate::ui::views::{card_image_uri, draw_activity_avatar, draw_activity_menu, draw_status_dot};
 
 /// Size of the picture of a card, in logical pixels.
 const AVATAR_SIZE: f32 = 36.0;
@@ -15,7 +18,9 @@ const AVATAR_SIZE: f32 = 36.0;
 /// Opacity of the accent tint marking the selected card.
 const SELECTED_TINT: f32 = 0.22;
 
-/// Draws a clickable card for `stored` and tells whether it was clicked.
+/// Draws a clickable card for `stored` and returns the action chosen on it:
+/// a click opens the activity, a right click offers to start, stop or delete
+/// it.
 ///
 /// The card shows the activity picture, its name and its type, or "Live on
 /// Discord" when it is the displayed activity. Screen readers announce it as
@@ -25,8 +30,9 @@ pub fn draw_activity_card(
     stored: &StoredActivity,
     is_selected: bool,
     is_active: bool,
+    artwork: &SharedArtworkCache,
     texts: &Translations,
-) -> bool {
+) -> Option<UiAction> {
     let corner_radius = CornerRadius::same(CONTROL_RADIUS);
     let fill = if is_selected {
         ACCENT_COLOR.gamma_multiply(SELECTED_TINT)
@@ -40,7 +46,7 @@ pub fn draw_activity_card(
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
-                let image = local_image_path(stored);
+                let image = card_image_uri(stored, artwork);
                 draw_activity_avatar(ui, image.as_deref(), &stored.activity.name, AVATAR_SIZE);
                 ui.vertical(|ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
@@ -58,7 +64,10 @@ pub fn draw_activity_card(
         });
 
     let rect = card.response.rect;
-    let response = ui.interact(rect, card.response.id.with("card"), Sense::click());
+    let response = ui
+        .interact(rect, card.response.id.with("card"), Sense::click())
+        .on_hover_cursor(CursorIcon::PointingHand)
+        .on_hover_text(texts.activity_menu_help);
     response.widget_info(|| {
         WidgetInfo::selected(Role::Button, true, is_selected, &stored.activity.name)
     });
@@ -67,5 +76,14 @@ pub fn draw_activity_card(
         ui.painter()
             .rect_stroke(rect, corner_radius, stroke, StrokeKind::Inside);
     }
-    response.clicked()
+
+    let mut chosen = None;
+    response.context_menu(|ui| {
+        chosen = draw_activity_menu(ui, &stored.folder, is_active, texts);
+    });
+    chosen.or_else(|| {
+        response
+            .clicked()
+            .then(|| UiAction::Select(stored.folder.clone()))
+    })
 }

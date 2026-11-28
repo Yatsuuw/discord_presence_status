@@ -26,6 +26,11 @@ pub enum UiAction {
     PickImage,
     /// Ask for confirmation before deleting the activity being edited.
     RequestDelete,
+    /// Open the activity stored in this folder and ask for confirmation
+    /// before deleting it (activity menu).
+    RequestDeleteActivity(PathBuf),
+    /// Close the editor and show the home screen.
+    GoHome,
     /// Delete the activity being edited (after confirmation).
     ConfirmDelete,
     /// Open the activities folder in the system file explorer.
