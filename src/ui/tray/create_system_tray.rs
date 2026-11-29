@@ -32,12 +32,12 @@ pub fn create_system_tray(repaint_target: &RepaintTarget) -> Result<SystemTray, 
 
     let menu_sender = sender.clone();
     let menu_target = Arc::clone(repaint_target);
-    MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+    MenuEvent::set_event_handler(Some(Arc::new(move |event: MenuEvent| {
         if let Some(command) = TrayCommand::from_menu_id(event.id.as_ref()) {
             let _ = menu_sender.send(command);
             repaint_window(&menu_target);
         }
-    }));
+    })));
 
     let icon_target = Arc::clone(repaint_target);
     TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
