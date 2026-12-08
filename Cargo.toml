@@ -19,7 +19,9 @@ path = "src/main.rs"
 discord-rich-presence = "1.1"
 eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "links"] }
 egui_extras = { version = "0.38", default-features = false, features = ["file", "http", "image"] }
-ehttp = { version = "0.8", default-features = false }
+# HTTPS needs a rustls crypto provider: choose `ring` explicitly instead of
+# relying on another crate enabling one (ehttp 0.8 enables none by itself).
+ehttp = { version = "0.8", default-features = false, features = ["rustls-ring"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
 rfd = "0.18"
 serde = { version = "1", features = ["derive"] }
