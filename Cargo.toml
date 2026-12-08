@@ -32,7 +32,7 @@ zip = { version = "9.9", default-features = false, features = ["deflate-flate2"]
 # Message loop of the tray icon while no window is open and Alt codes (two
 # documented `unsafe` functions: wait_for_tray_message, install_alt_code_hook).
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.101", features = ["Win32_UI_WindowsAndMessaging"] }
 # Hook into the Windows message loop to support Alt codes (src/ui/keyboard/).
 winit = { version = "0.30", default-features = false }
 
